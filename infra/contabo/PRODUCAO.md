@@ -9,3 +9,9 @@ O serviço deve iniciar pausado (KOOKI_WORKER_ENABLED=false), ser testado com v�
 O frontend é atualizado pelo repositório/pasta cloudflare-static; o worker usa controlador Contabo revisado e deploy key somente leitura por repositório. Configuração de CI Cloudflare deve ser conferida: o token antigo foi rejeitado pelo provedor. Não afirmar automação saudável por deploy manual.
 
 Rollback: retornar imagem conhecida do worker ou manter serviço pausado; reverter código do Git; recuperar frontend pelo deploy imutável Netlify original 6a55072c35bb270008cece22. Não reativar proxy social/login Meta por inferência. Preservar banco, Storage e backups. Os endereços Railway antigos retornavam 404 antes desta migração; não reinstalar suas referências no novo runtime.
+
+## Aceitacao final de 26/11/2026
+
+Worker instalado e deploy automatico GitHub/Contabo validado, sem porta publica. Gate intencionalmente false por decisao do usuario. Video sintetico progressivo/faststart convertido em MP3; autenticacao Cobalt aprovada; JWT forjado recusado. OpenRouter existente respondeu 401, portanto STT/receita estruturada NAO foram validados e nao se deve anunciar extracao operacional. Nao alterar regras de negocio ou tentar chaves de outros projetos. Frontend desktop/celular equivale ao original, incluindo layout de login preexistente.
+
+Para retomar IA em tarefa futura: cadastrar chave valida com entrada oculta no helper global, validar conta/limites sem contratar saldo, ajustar somente secret do Kooki, executar fixture sintetica sem dados reais, conferir leases/ausencia de consumidor antigo e entao liberar gate. Preferir video progressivo em teste streaming; fixture MP4 sem faststart gerou falha de segmentacao antes de alcancar IA.
