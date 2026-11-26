@@ -5,7 +5,7 @@ RUN npm install --ignore-scripts
 COPY media-worker/src ./src
 RUN npm run typecheck && npm test && npm run build && npm prune --omit=dev --ignore-scripts
 FROM node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache ffmpeg ca-certificates
 WORKDIR /app
 COPY --from=build --chown=1000:1000 /app/node_modules ./node_modules
 COPY --from=build --chown=1000:1000 /app/dist ./dist
