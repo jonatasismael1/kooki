@@ -1,0 +1,27 @@
+{
+  "name": "dbe-kooki",
+  "account_id": "c8e0e96360a788843e78c1de5a1cc73b",
+  "compatibility_date": "2026-11-26",
+  "workers_dev": true,
+  "preview_urls": false,
+  "main": "worker.mjs",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "build": {
+    "command": "npm run check"
+  },
+  "observability": {
+    "enabled": false
+  },
+  "routes": [
+    {
+      "pattern": "kooki.dbe.digital",
+      "zone_id": "23a356e3aec655269479b763b2382c4c",
+      "custom_domain": true
+    }
+  ]
+}

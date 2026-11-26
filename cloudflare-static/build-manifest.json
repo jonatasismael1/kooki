@@ -1,0 +1,115 @@
+{
+  "source_build": "original source with only public configuration",
+  "files": [
+    {
+      "path": "favicon.svg",
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "path": "icons.svg",
+      "bytes": 5055,
+      "sha256": "7ca2d67c9c3aebf50cdc8709ee8aacf8cdb8cc7ea6325ea94939caef5da1c53d"
+    },
+    {
+      "path": "index.html",
+      "bytes": 862,
+      "sha256": "cfae839b4f1367c80c6370e40e4dfcef68767c1b95ea3438170cbf94955fca7b"
+    },
+    {
+      "path": "kooki-logo.png",
+      "bytes": 178256,
+      "sha256": "8c339caeb69d5be3ba2d312807b5b4b1baa1ce87050f841efee8fa730a1981a8"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 393,
+      "sha256": "6eac2211ec68cb5391ecf2faa2883b7a66df88449e5a40096c8a8bb33d285406"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 2360,
+      "sha256": "3a66b6963614c49c7c8dbdcce292d4cbf7bf973db00210e17cc57ae27b411978"
+    },
+    {
+      "path": "workbox-b5db860c.js",
+      "bytes": 22694,
+      "sha256": "cbf4c8311c111c936a003b8215bd39b0443f70e4c3bb25696e3c49d4e2099731"
+    },
+    {
+      "path": "_headers",
+      "bytes": 200,
+      "sha256": "bb62870d193117939bb926c62952abb09bf06ea5d7ee5bb8654d3c5c14c3a838"
+    },
+    {
+      "path": "_redirects",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/CookModePage-Cxk01Lda.js",
+      "bytes": 7294,
+      "sha256": "06623d3619a30bc8a2cb06c44f179317423c7c515907cba5c3bb9cda98a8c09b"
+    },
+    {
+      "path": "assets/index-CdnbDNvt.css",
+      "bytes": 48344,
+      "sha256": "573afd15fe9877008fe8ba343570eb0af580e1e81b49d8b3e4150915d02b56e9"
+    },
+    {
+      "path": "assets/index-D8DM2OPu.js",
+      "bytes": 265374,
+      "sha256": "4dc0ef9323c395a21fc515e4119e93d7c4d3531b922c0f05530cf9a106c0849f"
+    },
+    {
+      "path": "assets/OrganizerPage-_-AEhQ0F.js",
+      "bytes": 12466,
+      "sha256": "f381ec03707a203d80ff370c129c972e71fb2aabd1a0f3adda80dd9fb624051f"
+    },
+    {
+      "path": "assets/pantry-suggestions-DZuJ3YEB.js",
+      "bytes": 1274,
+      "sha256": "92dc8815a60b6cc9c70749ab68b24eaf03d62fd0e2fed101705fa62b1a9c7890"
+    },
+    {
+      "path": "assets/PlanningPage--9YWB4QP.js",
+      "bytes": 6246,
+      "sha256": "a2497adb9570d4f1b21d2f919ab9aa0458e5d1b955cc28d81de85c3b17057825"
+    },
+    {
+      "path": "assets/react-vendor-CcqGqkrS.js",
+      "bytes": 49786,
+      "sha256": "c2b3427795e6049e0cb2c816c50790699671dd63adfefe008535f53168afbed0"
+    },
+    {
+      "path": "assets/recipe-version-history-DTSN6Omz.js",
+      "bytes": 2577,
+      "sha256": "092df4b742d15d6ae2fb8f7db5627c51c2518b65ab3fde1f3cb053250639ea68"
+    },
+    {
+      "path": "assets/RecipeEditPage-doNYlGY5.js",
+      "bytes": 9053,
+      "sha256": "6a53ee5d6b6a0c0fdeac22184bbd7b255b6f65b2ea956f374f3ee808db7dc0d4"
+    },
+    {
+      "path": "assets/SharedRecipePage-Pns5Mlfe.js",
+      "bytes": 3356,
+      "sha256": "2e38ebb61e4ec69f0cded877ef65fedbb0fc21c5715e2bb7dcbd155b2cff6088"
+    },
+    {
+      "path": "assets/supabase-vendor-Dmbd-8An.js",
+      "bytes": 211692,
+      "sha256": "1dd125a1cc96127972dc9c935c1303d48c8d5b52e981d41b9f8bcdc67a805d55"
+    },
+    {
+      "path": "assets/ui-vendor-BfiYtamE.js",
+      "bytes": 47714,
+      "sha256": "6886566143085b993bd059e2dff5d4b050834a4bf94ed255fbe5797af5c8f344"
+    },
+    {
+      "path": "assets/workbox-window.prod.es5-BBnX5xw4.js",
+      "bytes": 5748,
+      "sha256": "cadd21be4a88598a4dec91a26a025df0a5790ff6baec54a884e401c3f5c95557"
+    }
+  ]
+}

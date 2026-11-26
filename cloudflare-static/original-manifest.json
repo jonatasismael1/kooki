@@ -1,0 +1,8 @@
+{
+  "name": "kooki1",
+  "custom_domain": null,
+  "source_site_id": "5ad61db7-18ba-4f73-af96-644d149cd5a1",
+  "source_deploy": "6a55072c35bb270008cece22",
+  "source_repository": "jonatasismael1/kooki",
+  "source_kind": "build from existing GitHub source with public Netlify configuration; no private configuration published"
+}

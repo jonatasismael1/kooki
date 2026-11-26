@@ -1,0 +1,1 @@
+export default{async fetch(request,env){const url=new URL(request.url);if(url.protocol==='http:'){url.protocol='https:';return Response.redirect(url.href,308)}if(url.pathname==='/api/import-social'||url.pathname.startsWith('/.netlify/functions/'))return Response.json({error:'legacy_social_proxy_retired'},{status:410});return env.ASSETS.fetch(request)}};
