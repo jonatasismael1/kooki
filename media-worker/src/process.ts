@@ -7,6 +7,7 @@ import { config } from "./config.js";
 import { log } from "./log.js";
 import { WorkerError } from "./types.js";
 import { normalizeCobaltTunnelUrl } from "./cobalt-url.js";
+import { cobaltHeaders } from "./cobalt-auth.js";
 
 type Cobalt = { status?: string; url?: string; filename?: string; audio?: string;
   picker?: Array<{ type?: string; url?: string }>; error?: { code?: string } };
@@ -16,8 +17,9 @@ async function cobalt(url: string, body: Record<string, unknown>) {
   const timeout = setTimeout(() => controller.abort(), config.MEDIA_IDLE_TIMEOUT_SECONDS * 1000);
   try {
     const response = await fetch(`${config.COBALT_API_URL.replace(/\/+$/, "")}/`, {
-      method: "POST", signal: controller.signal,
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      method: "POST", signal: controller.signal, redirect: "error",
+      headers: { Accept: "application/json", "Content-Type": "application/json",
+        ...cobaltHeaders(config.COBALT_API_URL, config.COBALT_API_URL, config.COBALT_API_KEY) },
       body: JSON.stringify({ url, filenameStyle: "basic", alwaysProxy: true,
         localProcessing: "disabled", ...body }),
     });
@@ -58,7 +60,9 @@ export async function acquireLink(url: string, videoOnly = false) {
 }
 export async function fetchMedia(url: string) {
   const controller = new AbortController();
-  const response = await fetch(url, { signal: controller.signal });
+  const headers = cobaltHeaders(url, config.COBALT_API_URL, config.COBALT_API_KEY);
+  const response = await fetch(url, { signal: controller.signal, headers,
+    redirect: headers.Authorization ? "error" : "follow" });
   if (!response.body) return response;
   let timer: NodeJS.Timeout;
   const reset = () => {

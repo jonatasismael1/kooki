@@ -8,6 +8,7 @@ const envSchema = z.object({
   OPENROUTER_MODEL: z.string().default("google/gemini-2.5-flash-lite"),
   OPENROUTER_STT_MODEL: z.string().default("openai/whisper-large-v3"),
   COBALT_API_URL: z.string().url().default("https://kooki.up.railway.app/"),
+  COBALT_API_KEY: z.string().min(1).optional(),
   WORKER_ID: z.string().default(() => `worker-${process.pid}`),
   WORKER_CONCURRENCY: z.coerce.number().int().min(1).max(8).default(1),
   KOOKI_WORKER_ENABLED: z.enum(["true", "false"]).default("true").transform((value) => value === "true"),
