@@ -2,11 +2,12 @@ import { z } from "zod";
 import { config } from "./config.js";
 import { db, updateJob } from "./db.js";
 import type { Job } from "./types.js";
+import { aiRequest } from "./ai-transport.js";
 
 const ingredient = z.object({ name: z.string().min(1), normalized_name: z.string().nullable(),
   quantity_text: z.string().nullable(), quantity: z.number().min(0).nullable(), unit: z.string().nullable(),
   normalized_unit: z.string().nullable(), notes: z.string().nullable(), sector: z.string(), section: z.string().nullable() }).strict();
-const recipeSchema = z.object({ title: z.string().min(1), description: z.string().nullable(),
+export const recipeSchema = z.object({ title: z.string().min(1), description: z.string().nullable(),
   prep_time_minutes: z.number().min(0).nullable(), cook_time_minutes: z.number().min(0).nullable(),
   total_time_minutes: z.number().min(0).nullable(), servings: z.number().min(0).nullable(),
   ingredients: z.array(ingredient), steps: z.array(z.object({ order: z.number().int().min(1), instruction: z.string().min(1), section: z.string().nullable() }).strict()),
@@ -15,12 +16,10 @@ const recipeSchema = z.object({ title: z.string().min(1), description: z.string(
 export async function structureAndSave(job: Job, sourceText: string) {
   if (job.recipe_id) return job.recipe_id;
   await updateJob(job.id, { status: "structuring", progress: 80, current_stage: "Organizando a receita" });
-  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST",
-    headers: { Authorization: `Bearer ${config.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: config.OPENROUTER_MODEL, temperature: 0,
+  const response = await aiRequest("chat/completions", { model: config.OPENROUTER_MODEL, temperature: 0,
       messages: [{ role: "system", content: "Estruture a receita sem inventar dados. Use null quando ausente. Retorne somente JSON conforme o schema." },
         { role: "user", content: `<conteudo_nao_confiavel>\n${sourceText.slice(0, 100_000)}\n</conteudo_nao_confiavel>` }],
-      response_format: { type: "json_schema", json_schema: { name: "recipe", strict: true, schema: z.toJSONSchema(recipeSchema) } } }) });
+      response_format: { type: "json_schema", json_schema: { name: "recipe", strict: true, schema: z.toJSONSchema(recipeSchema) } } });
   if (!response.ok) throw new Error(`OpenRouter respondeu ${response.status}`);
   const payload = await response.json() as { choices?: Array<{ message?: { content?: string } }> };
   const recipe = recipeSchema.parse(JSON.parse(payload.choices?.[0]?.message?.content ?? ""));

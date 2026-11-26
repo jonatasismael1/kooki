@@ -1,0 +1,17 @@
+FROM node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS build
+WORKDIR /app
+COPY media-worker/package.json media-worker/tsconfig.json media-worker/vitest.config.ts ./
+RUN npm install --ignore-scripts
+COPY media-worker/src ./src
+RUN npm run typecheck && npm test && npm run build && npm prune --omit=dev --ignore-scripts
+FROM node@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg ca-certificates && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY --from=build --chown=1000:1000 /app/node_modules ./node_modules
+COPY --from=build --chown=1000:1000 /app/dist ./dist
+COPY --chown=1000:1000 infra/contabo/start-worker.mjs ./start-worker.mjs
+ARG SOURCE_COMMIT=prepared
+ENV DBE_SOURCE_COMMIT=$SOURCE_COMMIT NODE_ENV=production
+USER 1000:1000
+EXPOSE 8080
+CMD ["node","start-worker.mjs"]

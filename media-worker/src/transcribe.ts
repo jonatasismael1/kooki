@@ -4,6 +4,7 @@ import { config } from "./config.js";
 import { db, updateJob } from "./db.js";
 import { WorkerError } from "./types.js";
 import { mergeTranscripts } from "./merge.js";
+import { aiRequest } from "./ai-transport.js";
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export async function transcribe(jobId: string, directory: string, files: string[]) {
@@ -19,10 +20,8 @@ export async function transcribe(jobId: string, directory: string, files: string
     let last = "";
     for (let attempt = 1; attempt <= 3; attempt++) try {
       const bytes = await readFile(join(directory, files[index]));
-      const response = await fetch("https://openrouter.ai/api/v1/audio/transcriptions", { method: "POST",
-        headers: { Authorization: `Bearer ${config.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model: config.OPENROUTER_STT_MODEL,
-          input_audio: { data: bytes.toString("base64"), format: "mp3" }, language: "pt", temperature: 0 }) });
+      const response = await aiRequest("audio/transcriptions", { model: config.OPENROUTER_STT_MODEL,
+          input_audio: { data: bytes.toString("base64"), format: "mp3" }, language: "pt", temperature: 0 });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const value = await response.json() as { text?: string }; if (!value.text?.trim()) throw new Error("transcrição vazia");
       completed.set(index, value.text.trim());

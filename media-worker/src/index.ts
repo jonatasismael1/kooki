@@ -101,13 +101,13 @@ async function processJob(job: Job) {
 }
 async function loop() {
   while (!stopping) {
-    try { if (activeJobs < config.WORKER_CONCURRENCY) { const job = await claimJob(); if (job) { void processJob(job); continue; } } }
+    try { if (config.KOOKI_WORKER_ENABLED && activeJobs < config.WORKER_CONCURRENCY) { const job = await claimJob(); if (job) { void processJob(job); continue; } } }
     catch (error) { logError("claim_failed", error); }
     await sleep(config.JOB_POLL_INTERVAL_MS);
   }
 }
 const server = createServer((req, res) => { if (req.url !== "/health") { res.writeHead(404).end(); return; }
-  res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify({ status: "ok", worker_id: config.WORKER_ID, active_jobs: activeJobs })); });
+  res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify({ status: "ok", worker_id: config.WORKER_ID, active_jobs: activeJobs, enabled: config.KOOKI_WORKER_ENABLED, ai_gateway: Boolean(config.KOOKI_AI_GATEWAY_URL), source: process.env.DBE_SOURCE_COMMIT || "prepared" })); });
 server.listen(config.HEALTH_PORT, () => log("worker_started", { worker_id: config.WORKER_ID, port: config.HEALTH_PORT }));
 async function shutdown(signal: string) { if (stopping) return; stopping = true; log("shutdown_started", { signal, active_jobs: activeJobs });
   server.close(); while (activeJobs > 0) await sleep(500); process.exit(0); }
