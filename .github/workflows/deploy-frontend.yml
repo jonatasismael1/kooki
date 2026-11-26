@@ -1,13 +1,6 @@
-name: Deploy Frontend (PWA)
+name: Frontend validation (manual; publication uses Workers Builds)
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      # Ignora commits que só tocam funções Supabase (já tratadas pelo outro workflow)
-      - "supabase/functions/**"
-      - "supabase/config.toml"
-      - ".github/workflows/deploy-supabase.yml"
   # Permite disparar manualmente pelo painel do GitHub Actions
   workflow_dispatch:
 
@@ -54,10 +47,5 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
           VITE_COBALT_API_URL: ${{ vars.VITE_COBALT_API_URL }}
 
-      # 7. Deploy na Netlify via CLI
-      #    --prod faz o deploy ir direto para produção (não é um draft/preview)
-      - name: Deploy na Netlify (produção)
-        run: npx netlify-cli@latest deploy --dir=dist --prod --message "Deploy via GitHub Actions — ${{ github.sha }}"
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      # Production publication is exclusively Cloudflare Workers Builds.
+      # The original Netlify deploy remains available for an explicit rollback.
